@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender Meeting Showroom Loista 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-300: #d0d0d0;
+    --gray-400: #a8a8a8;
+    --gray-500: #6e6e6e;
+    --gray-700: #3a3a3a;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --accent: #1a1a1a;
+    --event-bg: #0a0a0a;
+    --event-text: #fafafa;
+    --zoom-color: #2D8CFF;
+    --gmeet-color: #34A853;
+    --shadow: 0 2px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    --radius: 6px;
+    --radius-lg: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    background: var(--white);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--gray-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--gray-400);
+    letter-spacing: 0.04em;
+  }
+
+  /* LAYOUT */
+  .main-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* NAVIGATION */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .cal-nav-center {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .month-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    min-width: 260px;
+    text-align: center;
+  }
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 16px;
+    color: var(--black);
+  }
+  .nav-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .today-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    color: var(--black);
+  }
+  .today-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .legend-dot.event { background: var(--black); }
+  .legend-dot.holiday { background: var(--red); }
+  .legend-dot.zoom { background: var(--zoom-color); }
+  .legend-dot.gmeet { background: var(--gmeet-color); }
+
+  /* CALENDAR GRID */
+  .cal-grid {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-headers {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--black);
+    color: var(--white);
+  }
+  .day-header {
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .day-header.weekend { color: var(--gray-400); }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .day-cell {
+    border-right: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 110px;
+    padding: 10px 8px 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    vertical-align: top;
+  }
+  .day-cell:nth-child(7n) { border-right: none; }
+  .day-cell:hover { background: var(--gray-100); }
+  .day-cell.empty {
+    background: var(--gray-100);
+    cursor: default;
+    opacity: 0.4;
+  }
+  .day-cell.today .day-num {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .day-cell.holiday {
+    background: var(--red-light);
+  }
+  .day-cell.holiday .day-num { color: var(--red); font-weight: 600; }
+  .day-cell.weekend .day-num { color: var(--gray-400); }
+
+  .day-num {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 6px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .holiday-label {
+    font-size: 9px;
+    color: var(--red);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .event-chip {
+    background: var(--black);
+    color: var(--white);
+    font-size: 9.5px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    line-height: 1.3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.15s;
+    word-break: break-word;
+  }
+  .event-chip:hover { opacity: 0.85; }
+  .event-chip.has-zoom { border-left: 3px solid var(--zoom-color); }
+  .event-chip.has-gmeet { border-left: 3px solid var(--gmeet-color); }
+
+  .event-more {
+    font-size: 9px;
+    color: var(--gray-400);
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .event-more:hover { color: var(--black); }
+
+  .add-hint {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 16px;
+    color: var(--gray-300);
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .day-cell:hover .add-hint { opacity: 1; }
+
+  /* MODAL OVERLAY */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.active { display: flex; }
+
+  /* DAY DETAIL MODAL */
+  .detail-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 480px;
+    max-width: 95vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 1;
+  }
+  .modal-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    color: var(--black);
+  }
+  .modal-close:hover { background: var(--gray-200); }
+
+  .modal-body { padding: 20px 24px; }
+
+  .holiday-banner {
+    background: var(--red-light);
+    color: var(--red);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .events-list { margin-bottom: 20px; }
+  .event-item {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .event-item-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+    padding-right: 60px;
+  }
+  .event-item-time {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .event-item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-decoration: none;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .event-item-link.zoom {
+    background: #e8f1ff;
+    color: var(--zoom-color);
+  }
+  .event-item-link.gmeet {
+    background: #e8f7ee;
+    color: var(--gmeet-color);
+  }
+  .event-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 4px;
+  }
+  .event-action-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    background: transparent;
+    color: var(--gray-500);
+  }
+  .event-action-btn:hover { background: var(--gray-100); color: var(--black); }
+  .event-action-btn.delete:hover { background: #fdf0ef; color: var(--red); }
+
+  .add-event-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px dashed var(--gray-300);
+    background: transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--gray-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .add-event-btn:hover {
+    border-color: var(--black);
+    color: var(--black);
+    background: var(--gray-100);
+  }
+
+  /* EVENT FORM MODAL */
+  .form-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 460px;
+    max-width: 95vw;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+  }
+  .form-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .form-body { padding: 20px 24px 24px; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--white);
+    color: var(--black);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--black);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  .link-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .link-row .field { flex: 1; margin-bottom: 0; }
+  .link-type-select { width: 100px; }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-save {
+    flex: 1;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-cancel {
+    padding: 10px 20px;
+    background: var(--gray-100);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .btn-cancel:hover { background: var(--gray-200); }
+
+  /* FOOTER */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+    letter-spacing: 0.06em;
+  }
+
+  /* AUTH BUTTON */
+  .auth-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border: 1.5px solid #444;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    color: var(--gray-400);
+  }
+  .auth-btn:hover { border-color: var(--white); color: var(--white); }
+  .auth-btn.logged-in { border-color: #34A853; color: #34A853; }
+  .auth-btn.logged-in:hover { background: #34A853; color: var(--white); border-color: #34A853; }
+
+  /* PASSWORD MODAL */
+  .pw-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 360px;
+    max-width: 95vw;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+    overflow: hidden;
+  }
+  .pw-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pw-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .pw-body { padding: 24px; }
+  .pw-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .pw-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.15s;
+    letter-spacing: 0.1em;
+  }
+  .pw-input:focus { border-color: var(--black); }
+  .pw-input.error { border-color: var(--red); }
+  .pw-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 6px;
+    min-height: 16px;
+  }
+  .pw-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-pw-submit {
+    flex: 1;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .btn-pw-submit:hover { opacity: 0.85; }
+  .btn-pw-cancel {
+    padding: 10px 18px;
+    background: var(--gray-100);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .btn-pw-cancel:hover { background: var(--gray-200); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-100); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+  @media (max-width: 700px) {
+    .site-header { padding: 14px 16px; }
+    .main-wrap { padding: 16px 8px 40px; }
+    .day-cell { min-height: 70px; padding: 6px 4px 4px; }
+    .month-title { font-size: 20px; min-width: 180px; }
+    .event-chip { font-size: 8.5px; padding: 2px 4px; }
+    .legend { flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-logo"><span>L</span></div>
+    <div>
+      <div class="brand-name">LOISTA</div>
+      <div class="brand-sub">Showroom · Kalender Meeting</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="header-year">2026</div>
+    <button class="auth-btn" id="authBtn" onclick="handleAuthBtn()">🔒 <span id="authBtnLabel">Admin</span></button>
+  </div>
+</header>
+
+<!-- Password Modal -->
+<div class="overlay" id="pwOverlay">
+  <div class="pw-modal">
+    <div class="pw-header">
+      <div class="pw-header-title">🔐 Masuk sebagai Admin</div>
+      <button class="modal-close" style="background:#333;color:#aaa;" onclick="closePwModal()">✕</button>
+    </div>
+    <div class="pw-body">
+      <p class="pw-desc">Masukkan password untuk mengaktifkan fitur tambah, edit, dan hapus meeting.</p>
+      <input class="pw-input" type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')submitPassword()">
+      <div class="pw-error" id="pwError"></div>
+      <div class="pw-actions">
+        <button class="btn-pw-cancel" onclick="closePwModal()">Batal</button>
+        <button class="btn-pw-submit" onclick="submitPassword()">Masuk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="cal-nav">
+    <div class="cal-nav-center">
+      <button class="nav-btn" id="prevBtn">&#8592;</button>
+      <div class="month-title" id="monthTitle"></div>
+      <button class="nav-btn" id="nextBtn">&#8594;</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button class="today-btn" id="todayBtn">Hari Ini</button>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot event"></div>Meeting</div>
+        <div class="legend-item"><div class="legend-dot holiday"></div>Libur</div>
+        <div class="legend-item"><div class="legend-dot zoom"></div>Zoom</div>
+        <div class="legend-item"><div class="legend-dot gmeet"></div>Meet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-grid">
+    <div class="day-headers">
+      <div class="day-header">Min</div>
+      <div class="day-header">Sen</div>
+      <div class="day-header">Sel</div>
+      <div class="day-header">Rab</div>
+      <div class="day-header">Kam</div>
+      <div class="day-header">Jum</div>
+      <div class="day-header weekend">Sab</div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+  </div>
+</div>
+
+<!-- Day Detail Overlay -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailModal">
+    <div class="modal-header">
+      <div class="modal-date" id="detailDate"></div>
+      <button class="modal-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Form Overlay -->
+<div class="overlay" id="formOverlay">
+  <div class="form-modal">
+    <div class="form-header">
+      <div class="form-title" id="formTitle">Tambah Meeting</div>
+      <button class="modal-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="form-body">
+      <input type="hidden" id="editEventId">
+      <div class="field">
+        <label>Judul Meeting</label>
+        <input type="text" id="fTitle" placeholder="Contoh: Weekly Sales Review">
+      </div>
+      <div class="field">
+        <label>Waktu</label>
+        <input type="text" id="fTime" placeholder="Contoh: 10:00 – 11:00 WIB">
+      </div>
+      <div class="field">
+        <label>Keterangan (opsional)</label>
+        <textarea id="fNote" placeholder="Agenda, peserta, catatan..."></textarea>
+      </div>
+      <div class="field">
+        <label>Link Meeting (opsional)</label>
+        <div class="link-row">
+          <select id="fLinkType" class="link-type-select" style="width:110px;">
+            <option value="">-- Pilih --</option>
+            <option value="zoom">Zoom</option>
+            <option value="gmeet">Google Meet</option>
+          </select>
+          <div class="field" style="flex:1">
+            <input type="url" id="fLink" placeholder="https://...">
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-cancel" onclick="closeForm()">Batal</button>
+        <button class="btn-save" onclick="saveEvent()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">Showroom LOISTA &nbsp;·&nbsp; Kalender Meeting 2026 &nbsp;·&nbsp; Klik tanggal untuk tambah atau kelola meeting</footer>
+
+<!-- Loading Overlay -->
+<div class="overlay" id="loadingOverlay" style="z-index:200;">
+  <div style="background:white;border-radius:12px;padding:32px 40px;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.15);">
+    <div style="font-size:28px;margin-bottom:12px;">⏳</div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:#3a3a3a;font-weight:500;" id="loadingMsg">Memuat data...</div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" style="
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1a1a1a;color:white;padding:10px 22px;border-radius:24px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  z-index:300;transition:transform 0.3s ease,opacity 0.3s;opacity:0;
+  white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.25);
+"></div>
+<style>
+  #toast.active { transform:translateX(-50%) translateY(0); opacity:1; }
+</style>
+
+<script>
+// ─── STATE ─────────────────────────────────────────────────────────────────
+const ADMIN_PASSWORD = 'loista2026'; // ← Ganti password di sini
+let isAuthenticated = false;
+
+const today = new Date();
+let currentYear = 2026;
+let currentMonth = (today.getFullYear() === 2026) ? today.getMonth() : 0;
+let activeDate = null; // {year, month, day}
+let editingId = null;
+
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+// ─── LIBUR NASIONAL 2026 ────────────────────────────────────────────────────
+const HOLIDAYS = {
+  '2026-01-01': 'Tahun Baru Masehi',
+  '2026-01-27': 'Isra Mi\'raj',
+  '2026-01-28': 'Cuti Bersama Isra Mi\'raj',
+  '2026-02-17': 'Tahun Baru Imlek',
+  '2026-03-20': 'Hari Raya Nyepi',
+  '2026-03-21': 'Cuti Bersama Nyepi',
+  '2026-03-29': 'Wafat Isa Almasih',
+  '2026-03-30': 'Cuti Bersama Wafat Isa Almasih',
+  '2026-03-31': 'Hari Raya Idul Fitri',
+  '2026-04-01': 'Hari Raya Idul Fitri',
+  '2026-04-02': 'Cuti Bersama Idul Fitri',
+  '2026-04-03': 'Cuti Bersama Idul Fitri',
+  '2026-05-01': 'Hari Buruh',
+  '2026-05-14': 'Kenaikan Isa Almasih',
+  '2026-05-23': 'Hari Raya Waisak',
+  '2026-05-25': 'Hari Raya Idul Adha',
+  '2026-06-01': 'Hari Lahir Pancasila',
+  '2026-06-15': 'Tahun Baru Islam 1448H',
+  '2026-08-17': 'HUT Kemerdekaan RI',
+  '2026-09-24': 'Maulid Nabi Muhammad SAW',
+  '2026-12-25': 'Hari Raya Natal',
+  '2026-12-28': 'Cuti Bersama Natal',
+};
+
+// ─── GOOGLE SHEETS API ────────────────────────────────────────────────────────
+// ⬇️ Paste URL Apps Script kamu di sini setelah deploy
+const API_URL = 'https://script.google.com/macros/s/AKfycbxD874Syhz9URSahJSa9bqCx12EfNWqaz8PPqsaiVZbE1y0nmeU818_OBgxHgnMIkVVSQ/exec';
+
+// ─── EVENT DATA ─────────────────────────────────────────────────────────────
+let events = {}; // cache lokal: { 'YYYY-MM-DD': [{id, title, time, note, linkType, link}] }
+let isLoading = false;
+
+function genId() { return 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
+
+function dateKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+// ─── API HELPERS ──────────────────────────────────────────────────────────────
+async function apiCall(body) {
+  const params = new URLSearchParams();
+  Object.entries(body).forEach(([k, v]) => params.append(k, v ?? ''));
+  const res = await fetch(API_URL + '?' + params.toString(), { redirect: 'follow' });
+  return res.json();
+}
+
+function showLoading(msg) {
+  document.getElementById('loadingMsg').textContent = msg || 'Menyimpan...';
+  document.getElementById('loadingOverlay').classList.add('active');
+}
+
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('active');
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#c0392b' : '#1a1a1a';
+  t.classList.add('active');
+  setTimeout(() => t.classList.remove('active'), 3000);
+}
+
+// Muat semua data dari Google Sheets
+async function loadAllEvents() {
+  showLoading('Memuat data kalender...');
+  try {
+    const res = await fetch(API_URL + '?action=getAll', { redirect: 'follow' });
+    const data = await res.json();
+    if (data.success) {
+      events = {};
+      data.events.forEach(ev => {
+        if (!events[ev.date]) events[ev.date] = [];
+        events[ev.date].push({
+          id: ev.id,
+          title: ev.title,
+          time: ev.time || '',
+          note: ev.note || '',
+          linkType: ev.linkType || '',
+          link: ev.link || ''
+        });
+      });
+      renderCalendar();
+    } else {
+      showToast('Gagal memuat data: ' + (data.error || 'unknown'), true);
+    }
+  } catch(e) {
+    showToast('Tidak dapat terhubung ke database. Cek koneksi internet.', true);
+  }
+  hideLoading();
+}
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+function handleAuthBtn() {
+  if (isAuthenticated) {
+    isAuthenticated = false;
+    updateAuthUI();
+  } else {
+    document.getElementById('pwOverlay').classList.add('active');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').textContent = '';
+    document.getElementById('pwInput').classList.remove('error');
+    setTimeout(() => document.getElementById('pwInput').focus(), 100);
+  }
+}
+
+function closePwModal() {
+  document.getElementById('pwOverlay').classList.remove('active');
+}
+
+function submitPassword() {
+  const val = document.getElementById('pwInput').value;
+  if (val === ADMIN_PASSWORD) {
+    isAuthenticated = true;
+    closePwModal();
+    updateAuthUI();
+    // Re-render detail if open
+    if (activeDate) {
+      const key = dateKey(activeDate.year, activeDate.month, activeDate.day);
+      renderDetailBody(key);
+    }
+  } else {
+    document.getElementById('pwInput').classList.add('error');
+    document.getElementById('pwError').textContent = 'Password salah. Coba lagi.';
+    document.getElementById('pwInput').select();
+  }
+}
+
+function updateAuthUI() {
+  const btn = document.getElementById('authBtn');
+  const label = document.getElementById('authBtnLabel');
+  if (isAuthenticated) {
+    btn.classList.add('logged-in');
+    btn.innerHTML = '🔓 <span>Keluar Admin</span>';
+  } else {
+    btn.classList.remove('logged-in');
+    btn.innerHTML = '🔒 <span>Admin</span>';
+  }
+  renderCalendar();
+}
+
+// ─── RENDER CALENDAR ─────────────────────────────────────────────────────────
+function renderCalendar() {
+  document.getElementById('monthTitle').textContent = `${MONTHS_ID[currentMonth]} ${currentYear}`;
+  const grid = document.getElementById('daysGrid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+  // Empty cells before
+  for (let i = 0; i < firstDay; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'day-cell empty';
+    grid.appendChild(cell);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = dateKey(currentYear, currentMonth, d);
+    const cell = document.createElement('div');
+    const dow = new Date(currentYear, currentMonth, d).getDay();
+    const isToday = today.getFullYear() === currentYear && today.getMonth() === currentMonth && today.getDate() === d;
+    const isHoliday = !!HOLIDAYS[key];
+    const isWeekend = dow === 0 || dow === 6;
+
+    let cls = 'day-cell';
+    if (isToday) cls += ' today';
+    if (isHoliday) cls += ' holiday';
+    else if (isWeekend) cls += ' weekend';
+    cell.className = cls;
+
+    // Day number
+    const numEl = document.createElement('div');
+    numEl.className = 'day-num';
+    numEl.textContent = d;
+    cell.appendChild(numEl);
+
+    // Holiday label
+    if (isHoliday) {
+      const hl = document.createElement('div');
+      hl.className = 'holiday-label';
+      hl.textContent = HOLIDAYS[key];
+      cell.appendChild(hl);
+    }
+
+    // Events
+    const evList = events[key] || [];
+    const maxShow = 2;
+    evList.slice(0, maxShow).forEach(ev => {
+      const chip = document.createElement('div');
+      chip.className = 'event-chip';
+      if (ev.linkType === 'zoom') chip.classList.add('has-zoom');
+      if (ev.linkType === 'gmeet') chip.classList.add('has-gmeet');
+      chip.textContent = ev.title;
+      chip.onclick = (e) => { e.stopPropagation(); openDetail(currentYear, currentMonth, d); };
+      cell.appendChild(chip);
+    });
+    if (evList.length > maxShow) {
+      const more = document.createElement('div');
+      more.className = 'event-more';
+      more.textContent = `+${evList.length - maxShow} lainnya`;
+      more.onclick = (e) => { e.stopPropagation(); openDetail(currentYear, currentMonth, d); };
+      cell.appendChild(more);
+    }
+
+    // Add hint (only for admin)
+    if (isAuthenticated) {
+      const hint = document.createElement('span');
+      hint.className = 'add-hint';
+      hint.textContent = '+';
+      cell.appendChild(hint);
+    }
+
+    cell.addEventListener('click', () => openDetail(currentYear, currentMonth, d));
+    grid.appendChild(cell);
+  }
+}
+
+// ─── DETAIL MODAL ────────────────────────────────────────────────────────────
+function openDetail(y, m, d) {
+  activeDate = {year: y, month: m, day: d};
+  const key = dateKey(y, m, d);
+  const dow = new Date(y, m, d).getDay();
+  document.getElementById('detailDate').textContent = `${DAYS_ID[dow]}, ${d} ${MONTHS_ID[m]} ${y}`;
+  renderDetailBody(key);
+  document.getElementById('detailOverlay').classList.add('active');
+}
+
+function renderDetailBody(key) {
+  const body = document.getElementById('detailBody');
+  body.innerHTML = '';
+
+  if (HOLIDAYS[key]) {
+    body.innerHTML += `<div class="holiday-banner">🗓️ ${HOLIDAYS[key]}</div>`;
+  }
+
+  const evList = events[key] || [];
+  if (evList.length > 0) {
+    const list = document.createElement('div');
+    list.className = 'events-list';
+    evList.forEach(ev => {
+      const item = document.createElement('div');
+      item.className = 'event-item';
+      let linkHtml = '';
+      if (ev.link && ev.linkType) {
+        linkHtml = `<a href="${ev.link}" target="_blank" class="event-item-link ${ev.linkType}">
+          ${ev.linkType === 'zoom' ? '📹 Buka Zoom' : '📺 Buka Google Meet'}
+        </a>`;
+      }
+      item.innerHTML = `
+        <div class="event-item-title">${ev.title}</div>
+        ${ev.time ? `<div class="event-item-time">⏰ ${ev.time}</div>` : ''}
+        ${ev.note ? `<div style="font-size:12px;color:#6e6e6e;margin-top:4px;">${ev.note.replace(/\n/g,'<br>')}</div>` : ''}
+        ${linkHtml}
+        ${isAuthenticated ? `<div class="event-actions">
+          <button class="event-action-btn" onclick="editEvent('${key}','${ev.id}')" title="Edit">✏️</button>
+          <button class="event-action-btn delete" onclick="deleteEvent('${key}','${ev.id}')" title="Hapus">🗑️</button>
+        </div>` : ''}
+      `;
+      list.appendChild(item);
+    });
+    body.appendChild(list);
+  } else {
+    body.innerHTML += `<p style="color:#a8a8a8;font-size:13px;text-align:center;padding:10px 0 16px;">Belum ada meeting di tanggal ini.</p>`;
+  }
+
+  if (isAuthenticated) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-event-btn';
+    addBtn.innerHTML = '＋ &nbsp; Tambah Meeting';
+    addBtn.onclick = () => openForm(key, null);
+    body.appendChild(addBtn);
+  } else if (evList.length === 0) {
+    body.innerHTML += `<p style="color:#a8a8a8;font-size:12px;text-align:center;padding:6px 0 8px;">Login sebagai admin untuk menambahkan meeting.</p>`;
+  }
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('active');
+  activeDate = null;
+}
+
+// ─── FORM MODAL ───────────────────────────────────────────────────────────────
+function openForm(key, evId) {
+  editingId = evId;
+  document.getElementById('formTitle').textContent = evId ? 'Edit Meeting' : 'Tambah Meeting';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fTime').value = '';
+  document.getElementById('fNote').value = '';
+  document.getElementById('fLinkType').value = '';
+  document.getElementById('fLink').value = '';
+  document.getElementById('editEventId').value = evId || '';
+
+  if (evId && events[key]) {
+    const ev = events[key].find(e => e.id === evId);
+    if (ev) {
+      document.getElementById('fTitle').value = ev.title;
+      document.getElementById('fTime').value = ev.time;
+      document.getElementById('fNote').value = ev.note;
+      document.getElementById('fLinkType').value = ev.linkType || '';
+      document.getElementById('fLink').value = ev.link || '';
+    }
+  }
+  document.getElementById('formOverlay').classList.add('active');
+  // store key for saving
+  document.getElementById('formOverlay').dataset.key = key;
+}
+
+function closeForm() {
+  document.getElementById('formOverlay').classList.remove('active');
+  editingId = null;
+}
+
+async function saveEvent() {
+  const key = document.getElementById('formOverlay').dataset.key;
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) { alert('Judul meeting tidak boleh kosong!'); return; }
+
+  const evId = document.getElementById('editEventId').value || genId();
+  const data = {
+    id: evId,
+    date: key,
+    title,
+    time: document.getElementById('fTime').value.trim(),
+    note: document.getElementById('fNote').value.trim(),
+    linkType: document.getElementById('fLinkType').value,
+    link: document.getElementById('fLink').value.trim()
+  };
+
+  closeForm();
+  showLoading('Menyimpan meeting...');
+
+  try {
+    const res = await apiCall({ action: 'save', ...data });
+    if (res.success) {
+      // Update cache lokal
+      if (!events[key]) events[key] = [];
+      const idx = events[key].findIndex(e => e.id === evId);
+      if (idx !== -1) {
+        events[key][idx] = data;
+      } else {
+        events[key].push(data);
+      }
+      renderCalendar();
+      if (activeDate) renderDetailBody(key);
+      showToast('Meeting berhasil disimpan ✓');
+    } else {
+      showToast('Gagal menyimpan: ' + (res.error || 'unknown'), true);
+    }
+  } catch(e) {
+    showToast('Koneksi gagal. Coba lagi.', true);
+  }
+  hideLoading();
+}
+
+async function deleteEvent(key, evId) {
+  if (!confirm('Hapus meeting ini?')) return;
+
+  showLoading('Menghapus meeting...');
+  try {
+    const res = await apiCall({ action: 'delete', id: evId });
+    if (res.success) {
+      events[key] = (events[key] || []).filter(e => e.id !== evId);
+      renderCalendar();
+      if (activeDate) renderDetailBody(key);
+      showToast('Meeting berhasil dihapus ✓');
+    } else {
+      showToast('Gagal menghapus: ' + (res.error || 'unknown'), true);
+    }
+  } catch(e) {
+    showToast('Koneksi gagal. Coba lagi.', true);
+  }
+  hideLoading();
+}
+
+function editEvent(key, evId) {
+  openForm(key, evId);
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+document.getElementById('prevBtn').onclick = () => {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+};
+document.getElementById('nextBtn').onclick = () => {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar();
+};
+document.getElementById('todayBtn').onclick = () => {
+  currentYear = today.getFullYear();
+  currentMonth = today.getMonth();
+  renderCalendar();
+};
+
+// Close modals on overlay click
+document.getElementById('detailOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+document.getElementById('formOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeForm();
+});
+
+document.getElementById('pwOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePwModal();
+});
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeForm(); closeDetail(); closePwModal(); }
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderCalendar(); // render kerangka dulu (kosong)
+loadAllEvents();  // lalu muat data dari Google Sheets
+</script>
+</body>
+</html>
