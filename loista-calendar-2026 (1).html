@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender Meeting Showroom Loista 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-300: #d0d0d0;
+    --gray-400: #a8a8a8;
+    --gray-500: #6e6e6e;
+    --gray-700: #3a3a3a;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --accent: #1a1a1a;
+    --event-bg: #0a0a0a;
+    --event-text: #fafafa;
+    --zoom-color: #2D8CFF;
+    --gmeet-color: #34A853;
+    --shadow: 0 2px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    --radius: 6px;
+    --radius-lg: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    background: var(--white);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--gray-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--gray-400);
+    letter-spacing: 0.04em;
+  }
+
+  /* LAYOUT */
+  .main-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* NAVIGATION */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .cal-nav-center {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .month-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    min-width: 260px;
+    text-align: center;
+  }
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 16px;
+    color: var(--black);
+  }
+  .nav-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .today-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    color: var(--black);
+  }
+  .today-btn:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .legend-dot.event { background: var(--black); }
+  .legend-dot.holiday { background: var(--red); }
+  .legend-dot.zoom { background: var(--zoom-color); }
+  .legend-dot.gmeet { background: var(--gmeet-color); }
+
+  /* CALENDAR GRID */
+  .cal-grid {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-headers {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--black);
+    color: var(--white);
+  }
+  .day-header {
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .day-header.weekend { color: var(--gray-400); }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .day-cell {
+    border-right: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    min-height: 110px;
+    padding: 10px 8px 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    vertical-align: top;
+  }
+  .day-cell:nth-child(7n) { border-right: none; }
+  .day-cell:hover { background: var(--gray-100); }
+  .day-cell.empty {
+    background: var(--gray-100);
+    cursor: default;
+    opacity: 0.4;
+  }
+  .day-cell.today .day-num {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .day-cell.holiday {
+    background: var(--red-light);
+  }
+  .day-cell.holiday .day-num { color: var(--red); font-weight: 600; }
+  .day-cell.weekend .day-num { color: var(--gray-400); }
+
+  .day-num {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 6px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .holiday-label {
+    font-size: 9px;
+    color: var(--red);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .event-chip {
+    background: var(--black);
+    color: var(--white);
+    font-size: 9.5px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    line-height: 1.3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.15s;
+    word-break: break-word;
+  }
+  .event-chip:hover { opacity: 0.85; }
+  .event-chip.has-zoom { border-left: 3px solid var(--zoom-color); }
+  .event-chip.has-gmeet { border-left: 3px solid var(--gmeet-color); }
+
+  .event-more {
+    font-size: 9px;
+    color: var(--gray-400);
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .event-more:hover { color: var(--black); }
+
+  .add-hint {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 16px;
+    color: var(--gray-300);
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .day-cell:hover .add-hint { opacity: 1; }
+
+  /* MODAL OVERLAY */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.active { display: flex; }
+
+  /* DAY DETAIL MODAL */
+  .detail-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 480px;
+    max-width: 95vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 1;
+  }
+  .modal-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    color: var(--black);
+  }
+  .modal-close:hover { background: var(--gray-200); }
+
+  .modal-body { padding: 20px 24px; }
+
+  .holiday-banner {
+    background: var(--red-light);
+    color: var(--red);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .events-list { margin-bottom: 20px; }
+  .event-item {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .event-item-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+    padding-right: 60px;
+  }
+  .event-item-time {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .event-item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-decoration: none;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .event-item-link.zoom {
+    background: #e8f1ff;
+    color: var(--zoom-color);
+  }
+  .event-item-link.gmeet {
+    background: #e8f7ee;
+    color: var(--gmeet-color);
+  }
+  .event-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 4px;
+  }
+  .event-action-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    background: transparent;
+    color: var(--gray-500);
+  }
+  .event-action-btn:hover { background: var(--gray-100); color: var(--black); }
+  .event-action-btn.delete:hover { background: #fdf0ef; color: var(--red); }
+
+  .add-event-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px dashed var(--gray-300);
+    background: transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--gray-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .add-event-btn:hover {
+    border-color: var(--black);
+    color: var(--black);
+    background: var(--gray-100);
+  }
+
+  /* EVENT FORM MODAL */
+  .form-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 460px;
+    max-width: 95vw;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+  }
+  .form-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .form-body { padding: 20px 24px 24px; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: var(--white);
+    color: var(--black);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--black);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  .link-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .link-row .field { flex: 1; margin-bottom: 0; }
+  .link-type-select { width: 100px; }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-save {
+    flex: 1;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-cancel {
+    padding: 10px 20px;
+    background: var(--gray-100);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .btn-cancel:hover { background: var(--gray-200); }
+
+  /* FOOTER */
+  .site-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+    letter-spacing: 0.06em;
+  }
+
+  /* AUTH BUTTON */
+  .auth-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border: 1.5px solid #444;
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    color: var(--gray-400);
+  }
+  .auth-btn:hover { border-color: var(--white); color: var(--white); }
+  .auth-btn.logged-in { border-color: #34A853; color: #34A853; }
+  .auth-btn.logged-in:hover { background: #34A853; color: var(--white); border-color: #34A853; }
+
+  /* PASSWORD MODAL */
+  .pw-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 360px;
+    max-width: 95vw;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.2s ease;
+    overflow: hidden;
+  }
+  .pw-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pw-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .pw-body { padding: 24px; }
+  .pw-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .pw-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.15s;
+    letter-spacing: 0.1em;
+  }
+  .pw-input:focus { border-color: var(--black); }
+  .pw-input.error { border-color: var(--red); }
+  .pw-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 6px;
+    min-height: 16px;
+  }
+  .pw-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-pw-submit {
+    flex: 1;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .btn-pw-submit:hover { opacity: 0.85; }
+  .btn-pw-cancel {
+    padding: 10px 18px;
+    background: var(--gray-100);
+    color: var(--black);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .btn-pw-cancel:hover { background: var(--gray-200); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-100); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+  @media (max-width: 700px) {
+    .site-header { padding: 14px 16px; }
+    .main-wrap { padding: 16px 8px 40px; }
+    .day-cell { min-height: 70px; padding: 6px 4px 4px; }
+    .month-title { font-size: 20px; min-width: 180px; }
+    .event-chip { font-size: 8.5px; padding: 2px 4px; }
+    .legend { flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-logo"><span>L</span></div>
+    <div>
+      <div class="brand-name">LOISTA</div>
+      <div class="brand-sub">Showroom · Kalender Meeting</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="header-year">2026</div>
+    <button class="auth-btn" id="authBtn" onclick="handleAuthBtn()">🔒 <span id="authBtnLabel">Admin</span></button>
+  </div>
+</header>
+
+<!-- Password Modal -->
+<div class="overlay" id="pwOverlay">
+  <div class="pw-modal">
+    <div class="pw-header">
+      <div class="pw-header-title">🔐 Masuk sebagai Admin</div>
+      <button class="modal-close" style="background:#333;color:#aaa;" onclick="closePwModal()">✕</button>
+    </div>
+    <div class="pw-body">
+      <p class="pw-desc">Masukkan password untuk mengaktifkan fitur tambah, edit, dan hapus meeting.</p>
+      <input class="pw-input" type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key==='Enter')submitPassword()">
+      <div class="pw-error" id="pwError"></div>
+      <div class="pw-actions">
+        <button class="btn-pw-cancel" onclick="closePwModal()">Batal</button>
+        <button class="btn-pw-submit" onclick="submitPassword()">Masuk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="cal-nav">
+    <div class="cal-nav-center">
+      <button class="nav-btn" id="prevBtn">&#8592;</button>
+      <div class="month-title" id="monthTitle"></div>
+      <button class="nav-btn" id="nextBtn">&#8594;</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button class="today-btn" id="todayBtn">Hari Ini</button>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot event"></div>Meeting</div>
+        <div class="legend-item"><div class="legend-dot holiday"></div>Libur</div>
+        <div class="legend-item"><div class="legend-dot zoom"></div>Zoom</div>
+        <div class="legend-item"><div class="legend-dot gmeet"></div>Meet</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-grid">
+    <div class="day-headers">
+      <div class="day-header">Min</div>
+      <div class="day-header">Sen</div>
+      <div class="day-header">Sel</div>
+      <div class="day-header">Rab</div>
+      <div class="day-header">Kam</div>
+      <div class="day-header">Jum</div>
+      <div class="day-header weekend">Sab</div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+  </div>
+</div>
+
+<!-- Day Detail Overlay -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailModal">
+    <div class="modal-header">
+      <div class="modal-date" id="detailDate"></div>
+      <button class="modal-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Form Overlay -->
+<div class="overlay" id="formOverlay">
+  <div class="form-modal">
+    <div class="form-header">
+      <div class="form-title" id="formTitle">Tambah Meeting</div>
+      <button class="modal-close" onclick="closeForm()">✕</button>
+    </div>
+    <div class="form-body">
+      <input type="hidden" id="editEventId">
+      <div class="field">
+        <label>Judul Meeting</label>
+        <input type="text" id="fTitle" placeholder="Contoh: Weekly Sales Review">
+      </div>
+      <div class="field">
+        <label>Waktu</label>
+        <input type="text" id="fTime" placeholder="Contoh: 10:00 – 11:00 WIB">
+      </div>
+      <div class="field">
+        <label>Keterangan (opsional)</label>
+        <textarea id="fNote" placeholder="Agenda, peserta, catatan..."></textarea>
+      </div>
+      <div class="field">
+        <label>Link Meeting (opsional)</label>
+        <div class="link-row">
+          <select id="fLinkType" class="link-type-select" style="width:110px;">
+            <option value="">-- Pilih --</option>
+            <option value="zoom">Zoom</option>
+            <option value="gmeet">Google Meet</option>
+          </select>
+          <div class="field" style="flex:1">
+            <input type="url" id="fLink" placeholder="https://...">
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-cancel" onclick="closeForm()">Batal</button>
+        <button class="btn-save" onclick="saveEvent()">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">Showroom LOISTA &nbsp;·&nbsp; Kalender Meeting 2026 &nbsp;·&nbsp; Klik tanggal untuk tambah atau kelola meeting</footer>
+
+<script>
+// ─── STATE ─────────────────────────────────────────────────────────────────
+const ADMIN_PASSWORD = 'loista2026'; // ← Ganti password di sini
+let isAuthenticated = false;
+
+const today = new Date();
+let currentYear = 2026;
+let currentMonth = (today.getFullYear() === 2026) ? today.getMonth() : 0;
+let activeDate = null; // {year, month, day}
+let editingId = null;
+
+const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DAYS_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+// ─── LIBUR NASIONAL 2026 ────────────────────────────────────────────────────
+const HOLIDAYS = {
+  '2026-01-01': 'Tahun Baru Masehi',
+  '2026-01-27': 'Isra Mi\'raj',
+  '2026-01-28': 'Cuti Bersama Isra Mi\'raj',
+  '2026-02-17': 'Tahun Baru Imlek',
+  '2026-03-20': 'Hari Raya Nyepi',
+  '2026-03-21': 'Cuti Bersama Nyepi',
+  '2026-03-29': 'Wafat Isa Almasih',
+  '2026-03-30': 'Cuti Bersama Wafat Isa Almasih',
+  '2026-03-31': 'Hari Raya Idul Fitri',
+  '2026-04-01': 'Hari Raya Idul Fitri',
+  '2026-04-02': 'Cuti Bersama Idul Fitri',
+  '2026-04-03': 'Cuti Bersama Idul Fitri',
+  '2026-05-01': 'Hari Buruh',
+  '2026-05-14': 'Kenaikan Isa Almasih',
+  '2026-05-23': 'Hari Raya Waisak',
+  '2026-05-25': 'Hari Raya Idul Adha',
+  '2026-06-01': 'Hari Lahir Pancasila',
+  '2026-06-15': 'Tahun Baru Islam 1448H',
+  '2026-08-17': 'HUT Kemerdekaan RI',
+  '2026-09-24': 'Maulid Nabi Muhammad SAW',
+  '2026-12-25': 'Hari Raya Natal',
+  '2026-12-28': 'Cuti Bersama Natal',
+};
+
+// ─── EVENT DATA ─────────────────────────────────────────────────────────────
+// Kunci: "YYYY-MM-DD", nilai: array event
+let events = {};
+
+function genId() { return 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
+
+function dateKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+// ─── JADWAL AWAL (Data Real Loista dari Spreadsheet) ────────────────────────
+const initialData = [
+
+  // ══════════════════════════════════════════════════════════════
+  // JANUARI 2026
+  // ══════════════════════════════════════════════════════════════
+
+  // Senin, 5 Januari 2026
+  { date:'2026-01-05', title:'Meeting Internal Sales', time:'08.30', note:'Meeting all sales – semua progress project.\nPeserta: Ibu Krisna, Pak Wira, Ibu Yuli, Ibu Aya\nLokasi: Showroom' },
+  { date:'2026-01-05', title:'Kick Off – Kamar Anak Ibu Yeni', time:'10.00', note:'Kick Off project Kamar Anak Ibu Yeni.\nPeserta: Pak Atma, Ibu Krisna, Ibu Yuli, Ibu Yelva, Ibu Yaya, Pak Suranto, Pak Mulyadi, Pak Mulyono, Pak Ramdani, Ibu Ayu, Ibu Ike, Pak Reinhard\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-05', title:'Pengiriman Sample – Gili Trawangan', time:'10.00', note:'Pengiriman sample project Gili Trawangan.\nPeserta: Pak Adi\nLokasi: Domisilium' },
+  { date:'2026-01-05', title:'Kick Off – Clinic Indosat', time:'11.00', note:'Kick Off Meeting Project Clinic Indosat.\nPeserta: Pak Atma, Ibu Krisna, Pak Wira, Ibu Yelva, Ibu Rara, Pak Suranto, Pak Mulyadi, Pak Mulyono, Pak Ramdani, Ibu Ayu, Ibu Ike, Pak Reinhard, Pak Riki, Pak Yusuf, Ibu Theresia, Pak Bagus, Pak Sumantri, Pak Adi\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-05', title:'Halal Bihalal Pabrik', time:'13.30', note:'Acara halalbihalal dan tukar kado Pabrik.\nPeserta: All Karyawan\nLokasi: Pabrik' },
+
+  // Selasa, 6 Januari 2026
+  { date:'2026-01-06', title:'Meeting Dewa Padel – Bedah Gambar & BQ', time:'09.00', note:'Meeting project Dewa Padel untuk bedah Gambar dan BQ.\nPeserta: Pak Atma, Pak Yusuf, Pak Reinhard, Ibu Krisna, Pak Bagus, Pak Sumantri, Ibu Ike, Pak Aro, Ibu Ayu, Ibu Theresia, Ibu Yaya, Ibu Grace, Pak Ramdani, Pak Mulyono\nLokasi: Showroom' },
+  { date:'2026-01-06', title:'Visit Vendor Veneer – Kemenlu', time:'09.00', note:'Visit site vendor veneer untuk project Kemenlu.\nPeserta: Ibu Fitria dan Pak Sukmana\nLokasi: Vendor Veneer Pak Tanto' },
+  { date:'2026-01-06', title:'Visit Site Domisilium – Gili Trawangan', time:'11.00', note:'Visit site Domisilium untuk kirim sample project Gili Trawangan.\nPeserta: Pak Adi' },
+  { date:'2026-01-06', title:'Meeting Gili Trawangan – Progress Mock Up', time:'13.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Ibu Ike, Pak Yusuf, Pak Anung, Pak Wira, Ibu Theresia, Ibu Faura, Ibu Fitria, Pak Mulyono, Pak Mulyadi, Pak Ramdani, Pak Nafi\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-06', title:'Meeting QMS – Sales Marketing & Designer', time:'15.00 – 17.00', note:'Meeting QMS untuk sales marketing, designer & drafter dan performance appraisal.\nPeserta: Pak Atma, Ibu Krisna, Ibu Theresia\nLokasi: Showroom' },
+
+  // Rabu, 7 Januari 2026
+  { date:'2026-01-07', title:'Pemotretan & Shooting BOD – Holding', time:'09.00', note:'Pemotretan dan shooting BOD dari Tim Holding.\nPeserta: Pak Atma, Pak Fayon, Ibu Lita\nLokasi: Showroom' },
+  { date:'2026-01-07', title:'Meeting HOD – Finalisasi Budget Loista 2026', time:'10.30', note:'Meeting finalisasi Budget Loista 2026. Mohon dipersiapkan: Last Year s.d. 2024 – Budget & Actual.\nPeserta: Pak Atma, Pak Reinhard, Ibu Krisna, Pak Riki, Pak Yusuf, Pak Dede, Tim Finance (Pak Adi, Pak Hobart, Pak Daryanto, Ibu Oliv)\nLokasi: Showroom' },
+  { date:'2026-01-07', title:'Site Visit – Kemanggisan', time:'13.00', note:'Peserta: Aya, Yelva, Nabila, Pak Adi\nLokasi: Kemanggisan' },
+  { date:'2026-01-07', title:'Visit Site – MEC Sudirman', time:'13.00', note:'Peserta: Pak Wira, Ibu Siva, Pak Bagus\nLokasi: MEC Sudirman' },
+  { date:'2026-01-07', title:'Training MY JHL – Strategi Voucher 2026', time:'14.00 – 16.00', note:'Training strategi voucher MYJHL, retention & redemption 2026.\nPeserta: Ibu Krisna, Ibu Yuli, Ibu Lita\nLokasi: BAIC lt. 20' },
+
+  // Kamis, 8 Januari 2026
+  { date:'2026-01-08', title:'Meeting QMS – Tim Sales Marketing', time:'09.00 – 12.00', note:'Peserta: Pak Atma, Pak Dede, Pak Gun, Ibu Krisna, Pak Wira\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-08', title:'Meeting BQ – Project Kimleng (Kamboja)', time:'10.00', note:'Meeting pembahasan BQ Penambahan project Kimleng.\nPeserta: Ibu Theresia, Ibu Aya, Ibu Yaya, Ibu Faura, Pak Suranto, Ibu Ayu\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-08', title:'Visit Site – Mr. Regan Navapark', time:'10.00', note:'Peserta: Ibu Yuli dan Ibu Yelva\nLokasi: Mr. Regan Navapark\n[Reschedule]' },
+  { date:'2026-01-08', title:'Meeting Dewa Padel', time:'13.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Bagus, Pak Aro, Ibu Theresia, Ibu Yaya, Ibu Yuli, Ibu Grace, Pak Mulyadi\nLokasi: Site Dewa Padel' },
+
+  // Jumat, 9 Januari 2026
+  { date:'2026-01-09', title:'Cek On Site Vendor Reton – Dewa Padel', time:'04.30', note:'Cek on site Vendor Reton Cirebon untuk project Dewa Padel.\nPeserta: Pak Atma, Ibu Krisna, Ibu Yuli, Ibu Grace\nLokasi: Site Vendor Reton Cirebon' },
+  { date:'2026-01-09', title:'Kick Off Meeting – Clinic Indosat', time:'09.15', note:'Peserta: Pak Atma, Bu Krisna, Pak Yusuf, Pak Bagus, Pak Reinhard, Bu Ayu, Bu Theresia, Bu Yelva, Bu Nadhira, Pak Wira, Bu Ike, Pak Mulyono, Pak Dani, Bu Dewi, Pak Riki, Bu Olive, Pak Bayu, Pak Adi\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-09', title:'Survey Progress – Project Ibu Santo (Pabrik)', time:'13.00', note:'Peserta: Ibu Sukma (KANA), Pak Wira, Pak Deni, Ibu Ike, Pak Reinhard, Pak Suranto, Pak Bayu, Ibu Faura, Pak Adi\nLokasi: Pabrik Loista' },
+
+  // Senin, 12 Januari 2026
+  { date:'2026-01-12', title:'Site Visit – Gili Trawangan (12–14 Jan)', time:'03.00', note:'Site visit project Gili Trawangan tgl 12–14 Jan 2026.\nPeserta: Pak Atma, Ibu Theresia, Pak Mulyadi\nLokasi: Gili Trawangan' },
+  { date:'2026-01-12', title:'Visit Site – MEC Sudirman', time:'08.30', note:'Peserta: Ibu Krisna, Pak Wira, Ibu Nabila, Pak Adi\nLokasi: MEC Sudirman' },
+  { date:'2026-01-12', title:'Visit Site – Booth Area Carstensz Apt.', time:'10.00', note:'Peserta: Pak Deni, Ibu Yuli, Ibu Rara\nLokasi: Booth Area Carstensz Apt.' },
+  { date:'2026-01-12', title:'Visit Site – Apt. Wesling Kedoya', time:'11.30', note:'Peserta: Ibu Krisna, Pak Wira, Ibu Nabila\nLokasi: Apt. Wesling Kedoya' },
+  { date:'2026-01-12', title:'Visit Site – Mr. Regan Navapark', time:'14.00', note:'Peserta: Ibu Yuli dan Ibu Yelva\nLokasi: Mr. Regan Navapark' },
+
+  // Selasa, 13 Januari 2026
+  { date:'2026-01-13', title:'Kunjungan Tim KANA – Project Kemenlu', time:'10.00', note:'Kunjungan Tim Kana ke showroom Loista untuk project Kemenlu.\nPeserta: Pak Yusuf, Pak Reinhard, Ibu Ike, Pak Bagus, Pak Bayu, Pak Wira, Ibu Yaya, Ibu Fitria\nLokasi: Showroom' },
+
+  // Rabu, 14 Januari 2026
+  { date:'2026-01-14', title:'Meeting QMS – All HOD & Pak Gun', time:'08.30 – 15.00', note:'All HoD: 08.30–10.00 (Struktur Organisasi, Bisnis Proses, SMM) | Estimator: 10.00–11.30 | Project: 11.30–12.30 | Plant: 13.00–15.00\nPeserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Dede, Pak Riki\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-14', title:'Kunjungan Ibu Debi – Workshop Pabrik', time:'09.00', note:'Peserta: Pak Yusuf, Pak Reinhard, Pak Bagus, Ibu Ike, Pak Bayu\nLokasi: Pabrik Loista' },
+  { date:'2026-01-14', title:'Visit Site Bursa Auto – Project Dewa Padel', time:'11.00', note:'Peserta: Ibu Krisna, Ibu Ayu, Ibu Yuli, Ibu Yaya, Ibu Faura, Ibu Grace\nLokasi: Bursa Auto Gading Serpong' },
+  { date:'2026-01-14', title:'Meeting Vendor Vision Focus – Project Kimleng', time:'13.00', note:'Peserta: Ibu Krisna, Ibu Theresia, Ibu Faura, Ibu Aya/Ibu Yuli, Pak Ramdani\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Kamis, 15 Januari 2026
+  { date:'2026-01-15', title:'Meeting Finalisasi & Negosiasi – Eka Hospital Juanda', time:'08.15', note:'Peserta: Pak Atma, Ibu Krisna, Pak Wira, Ibu Ayu, Pak Erwin\nLokasi: GOP BSD' },
+  { date:'2026-01-15', title:'Kick Off Meeting – Kemenlu & Pekerjaan Tambah', time:'13.30', note:'Kick off meeting Kemenlu dan pekerjaan tambah List Ceiling.\nPeserta: Pak Atma, Ibu Krisna, Pak Yusuf, Pak Reinhard, Pak Bagus, Ibu Ike, Pak Bayu, Pak Mulyono, Pak Dani, Ibu Yaya, Ibu Fitri, Pak Wira\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-15', title:'Meeting SPK Repair – Ibu Linda & Indosat', time:'14.30', note:'Meeting spk repair sofa + table project Ibu Linda dan Indosat.\nPeserta: Pak Atma, Ibu Krisna, Pak Yusuf, Pak Reinhard, Pak Bagus, Ibu Ike, Pak Bayu, Pak Mulyono, Pak Dani, Ibu Yaya, Ibu Fitri, Ibu Yuli\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-15', title:'Meeting Bedah Harga – Eka Hospital BSD', time:'14.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Ainun, Pak Wira\nLokasi: Showroom' },
+
+  // Senin, 19 Januari 2026
+  { date:'2026-01-19', title:'Meeting Review – Gili Trawangan', time:'09.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Anung, Ibu Theresia, Pak Wira, Pak Mulyadi, Ibu Faura, Ibu Fitria\nLokasi: Showroom' },
+  { date:'2026-01-19', title:'Meeting Persiapan Mock Up – Dewa Padel', time:'10.00', note:'Peserta: Pak Atma, Pak Reinhard, Ibu Krisna, Pak Bagus, Ibu Theresia, Ibu Yuli, Ibu Grace, Ibu Yaya, Ibu Faura\nLokasi: Dewa Padel' },
+  { date:'2026-01-19', title:'Meeting Klarifikasi – Eka Hospital BSD', time:'12.45', note:'Peserta: Ibu Krisna, Ibu Theresia, Pak Wira, Ibu Ainun\nLokasi: GOP BSD' },
+  { date:'2026-01-19', title:'BAST – IPEKA Aula Sunter', time:'13.30', note:'BAST project IPEKA Aula Sunter.\nPeserta: Ibu Yuli dan Tim IPEKA Aula Sunter\nLokasi: IPEKA Daan Mogot' },
+  { date:'2026-01-19', title:'Meeting Project Indosat', time:'16.00', note:'Peserta: Pak Atma dan Ibu Krisna\nLokasi: GOP BSD' },
+
+  // Selasa, 20 Januari 2026
+  { date:'2026-01-20', title:'Peresmian Kantin Pabrik', time:'09.00', note:'Peserta: Ibu Grace, Ibu Yaya, Ibu Faura, Pak Atma, Pak Tori VENDOR, Pak Bagus, Pak Reinhard, Ibu Theresia, Ibu Yuli, Ibu Yelva, Ibu Nabila\nLokasi: Pabrik' },
+  { date:'2026-01-20', title:'Meeting dengan Vendor KANA – Ibu Santo', time:'09.30', note:'Peserta: Pak Wira, Ibu Nabila, Tim Kana\nLokasi: Pabrik' },
+  { date:'2026-01-20', title:'Peresmian Kantin Pabrik (Resmi)', time:'10.00', note:'Peserta: Pak Atma, Pak Yusuf, Pak Dede, Pak Riki, Ibu Krisna, Ibu Ike, Ibu Theresia, Ibu Aya, Designer dari showroom, Tim Pabrik dan Tim Kantin (Ibu Marni dkk)\nLokasi: Pabrik Loista' },
+  { date:'2026-01-20', title:'Meeting Vendor Rotan Cirebon – Dewa Padel', time:'10.00', note:'Peserta: Ibu Grace, Ibu Yaya, Ibu Faura, Pak Atma, Pak Tori VENDOR, Pak Bagus, Pak Reinhard, Ibu Theresia, Ibu Yuli, Ibu Yelva, Ibu Nabila\nLokasi: Pabrik & Zoom (hybrid)', linkType:'zoom' },
+
+  // Rabu, 21 Januari 2026
+  { date:'2026-01-21', title:'Meeting QMS All Divisi', time:'08.30 – selesai', note:'Pch: 08.30–10.30 | FAT: 10.30–13.30 | HCGA: 13.30–15.30 | Sales (Design & Markom): 16.00–18.00\nPeserta: All Divisi\nLokasi: Pabrik, Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-21', title:'Meeting Vendor Kayu – Gili Trawangan & Dewa Padel', time:'09.00', note:'Meeting project Gili Trawangan & Dewa Padel dengan Vendor Kayu (Pak Edi).\nPeserta: Project Gili (Ibu Theresia, Ibu Fitria & Ibu Faura) dan Project Dewa Padel (Ibu Grace, Ibu Yaya & Ibu Faura)\nLokasi: Showroom' },
+  { date:'2026-01-21', title:'Meeting Project Ibu Minda', time:'10.00', note:'Peserta: Ibu Aya, Ibu Yelva, Ibu Yaya, Pak Adi\nLokasi: Rumah Ibu Minda' },
+  { date:'2026-01-21', title:'Visit Project Carstensz – Penyerahan Invoice', time:'13.30', note:'Peserta: Ibu Yuli\nLokasi: Carstensz Apt.' },
+
+  // Kamis, 22 Januari 2026
+  { date:'2026-01-22', title:'Coffee Morning – HOD & BOD', time:'09.00', note:'Peserta: Semua HOD dan BOD (Pak Atma, Pak Yusuf, Pak Dede, Pak Riki, Pak Reinhard, Ibu Krisna) + Pak Adi\nLokasi: Showroom\n[Reschedule]' },
+  { date:'2026-01-22', title:'Meeting Budget Internal', time:'09.00 – selesai', note:'Meeting budget dengan tim Internal.\nPeserta: Semua HOD dan BOD\nLokasi: Showroom\n[Reschedule]' },
+  { date:'2026-01-22', title:'Meeting Project Pak Aryo', time:'09.30', note:'Peserta: Pak Wira, Ibu Nabila dan Tim Pak Aryo\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-22', title:'Meeting QMS – Tim Designer & Sales Markom', time:'14.00', note:'Meeting QMS lanjutan dengan Tim Designer dan Tim Sales & Markom.\nPeserta: Pak Atma, Pak Yusuf, Ibu Krisna, Ibu Lita, Ibu Theresia dan Tim QMS\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Jumat, 23 Januari 2026
+  { date:'2026-01-23', title:'Grand Opening Eka MT. Haryono', time:'10.00', note:'Menghadiri Grand Opening Ceremony Eka MT. Haryono.\nPeserta: Pak Atma dan Pak Erwin\nLokasi: Eka MT. Haryono\n[Cancel]' },
+  { date:'2026-01-23', title:'Meeting Pembahasan – Project Kimleng', time:'10.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Theresia, Pak Riki, Pak Mulyadi, Pak Ramdani, Tim Kimleng, Ibu Yuli, Ibu Aya\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-23', title:'Meeting Infrastruktur Internal', time:'13.00', note:'Peserta: Pak Atma, Pak Yusuf, Pak Dede, Pak Riki, Ibu Krisna, Ibu Ike, Pak Chandra\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-23', title:'Internal Interview – Kandidat', time:'14.00', note:'Interview dengan kandidat.\nPeserta: Pak Atma, Pak Dede, dan kandidat\nLokasi: Showroom' },
+  { date:'2026-01-23', title:'Pelatihan APAR', time:'14.00 – 16.00', note:'Pelatihan Alat Pemadam Api Ringan.\nPeserta: ALL Tim Loista\nLokasi: Pabrik Loista' },
+
+  // Senin, 26 Januari 2026
+  { date:'2026-01-26', title:'Meeting All Designer', time:'10.00', note:'Peserta: All Designer\nLokasi: Showroom' },
+  { date:'2026-01-26', title:'Meeting BQ Tambah Kurang – MEC Sudirman', time:'13.00', note:'Peserta: (Jam 11.00) Pak Bagus, Pak Wira, Ibu Ayu, Ibu Siva, Pak Adi\nLokasi: MEC Sudirman' },
+  { date:'2026-01-26', title:'Meeting Project Georgia', time:'13.00', note:'Peserta: Ibu Krisna, Ibu Theresia, Ibu Rara, Ibu Yelva, Ibu Fitria\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Selasa, 27 Januari 2026
+  { date:'2026-01-27', title:'Meeting Vendor Rotan Cirebon – Dewa Padel', time:'10.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Grace, Ibu Faura, Ibu Theresia, Pak Ade, Pak Tori\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-27', title:'Visit Site Pabrik – Showroom Loista & Ibu Yeni', time:'11.00', note:'Peserta: Ibu Nabila, Ibu Yelva, Pak Adi\nLokasi: Pabrik' },
+  { date:'2026-01-27', title:'Meeting Layout Produksi – Internal', time:'13.00', note:'Peserta: Pak Atma, Pak Yusuf, Ibu Krisna, Ibu Faura\nLokasi: Showroom' },
+  { date:'2026-01-27', title:'Kunjungan Vendor Kursi Kantor', time:'13.00', note:'Kunjungan vendor kursi kantor ke showroom.\nPeserta: Pak Wira dan team designer terkait\nLokasi: Showroom' },
+  { date:'2026-01-27', title:'Meeting Klarifikasi Spesifikasi – Gili Trawangan Fase 2', time:'14.30', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Ibu Ayu, Ibu Theresia, Ibu Fitri/Ibu Faura, Pak Wira\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-27', title:'Meeting Budget 2026 – Internal', time:'15.00', note:'Peserta: Pak Atma, Pak Yusuf, Pak Riki, Pak Dede, Pak Reinhard, Ibu Krisna, Pak Adi Budget\nLokasi: Showroom' },
+
+  // Rabu, 28 Januari 2026
+  { date:'2026-01-28', title:'Meeting Pak Hanto & Pak Sukmana – Pabrik', time:'10.00', note:'Peserta: Ibu Nabila, Ibu Yelva, Pak Adi\nLokasi: Pabrik' },
+  { date:'2026-01-28', title:'Visit Site Pabrik & IPEKA – Showroom/Ibu Yeni', time:'09.00', note:'Visit site pabrik untuk project showroom dan Ibu Yeni, dilanjut visit site IPEKA Daan Mogot untuk pengiriman berkas.\nPeserta: Ibu Yuli, Ibu Nabila, Ibu Yelva\nLokasi: Pabrik & IPEKA Daan Mogot' },
+  { date:'2026-01-28', title:'Meeting Project Gili Trawangan', time:'10.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Yusuf, Ibu Ike, Pak Mulyadi, Pak Mulyono, Pak Ramdani, Pak Anung, Pak Nafi, Ibu Theresia, Ibu Faura\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-28', title:'Meeting Percepatan Relayout Showroom', time:'10.00 – 12.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Yusuf, Pak Sukmana, Pak Suranto, Pak Mul PPIC, Pak Mulyadi, Pak Supri, Ibu Nabila, Pak Mantri (pabrik), Ibu Rara, Ibu Fitri (zoom di showroom)\nLokasi: Pabrik & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-28', title:'Meeting Project Klinik Indosat', time:'10.30', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Bagus, Pak Wira, Ibu Nadhira, Ibu Yelva\nLokasi: Showroom & Zoom (hybrid) – link dari IOH', linkType:'zoom' },
+
+  // Kamis, 29 Januari 2026
+  { date:'2026-01-29', title:'Meeting Budget Holding 2026', time:'09.00 – selesai', note:'Meeting Budget 2026. Mohon dipersiapkan: Last Year s.d. 2024 – Budget & Actual.\nPeserta: Semua HOD dan BOD\nLokasi: Showroom\n[Reschedule]' },
+  { date:'2026-01-29', title:'Visit Site Vendor Rotan – Dewa Padel', time:'05.30', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Theresia, Ibu Grace\nLokasi: Cirebon Vendor Kayu' },
+  { date:'2026-01-29', title:'Visit Site – Mayapada Lebak Bulus & MEC Sudirman', time:'09.30', note:'Visit site project Mayapada Lebak Bulus lanjut MEC Sudirman & Domisilium.\nPeserta: Pak Wira dan Pak Bagus' },
+  { date:'2026-01-29', title:'Product Knowledge – Vendor Ateja', time:'10.00', note:'Peserta: All Designer\nLokasi: Showroom' },
+  { date:'2026-01-29', title:'Meeting Carstensz – Booth & Sitting Area', time:'11.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Fitria, Ibu Yuli\nLokasi: Showroom' },
+  { date:'2026-01-29', title:'Kick Off Meeting – Rumah Pak JHL', time:'15.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Yusuf, Ibu Ike, Pak Mulyono, Pak Ramdani, Pak Hanto, Ibu Ayu, Ibu Aya, Ibu Nadhira\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Jumat, 30 Januari 2026
+  { date:'2026-01-30', title:'Meeting Vendor Pak Usma – Gili Trawangan', time:'09.00', note:'Peserta: Ibu Theresia dan Ibu Fitria\nLokasi: Showroom' },
+  { date:'2026-01-30', title:'Meeting Project Eka MT. Haryono Lt.13', time:'10.30', note:'Peserta: Pak Atma, Pak Reinhard, Ibu Krisna, Pak Wira, Ibu Theresia\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-30', title:'Dana Santunan Anak Yatim Piatu', time:'14.00', note:'Peserta: Tim Pabrik dan perwakilan showroom\nLokasi: Pabrik' },
+  { date:'2026-01-30', title:'Meeting Unit Bisnis JHL Group', time:'14.00 – 16.00', note:'Sosialisasi aplikasi Dianpink Meituan dll dengan JHL Group.\nPeserta: Pak Atma, Ibu Krisna, Ibu Lita, dan sales\nLokasi: R. Meeting Manyar Episode GS' },
+  { date:'2026-01-30', title:'Interview – Kandidat Adm. Tender', time:'14.00', note:'Peserta: Pak Atma, Pak Dede, dan kandidat\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-01-30', title:'Pembahasan SOP – Vendor QMS', time:'15.00 – 17.00', note:'Pembahasan dengan tim depart yang belum selesai terkait SOP.\nPeserta: Tim QMS dan Tim peserta QMS dari Loista\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // ══════════════════════════════════════════════════════════════
+  // APRIL 2026
+  // ══════════════════════════════════════════════════════════════
+
+  // Kamis, 2 April 2026
+  { date:'2026-04-02', title:'Training Internal Audit QMS', time:'09.30 – 15.00', note:'Peserta: Seluruh Anggota Group Tim QMS Internal PT. Loista\nLokasi: Ruang Meeting Pabrik' },
+  { date:'2026-04-02', title:'Check On Site – IPEKA Sunter', time:'11.00', note:'Peserta: Ibu Yuli, Ibu Faura, Ibu Yelva, Pak Suranto, Pak Adi\nLokasi: IPEKA Sunter' },
+  { date:'2026-04-02', title:'Meeting Update Project – Pabrik', time:'tentatif', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Theresia, Pak Wira, Ibu Grace, Ibu Lita\nLokasi: Pabrik' },
+
+  // Senin, 6 April 2026
+  { date:'2026-04-06', title:'Check On Site – Gandaria Prima', time:'14.00', note:'(Jam 12.00 berangkat dari showroom)\nPeserta: Pak Wira, Pak Bagus, Pak Rizal, Ibu Fitria, Pak Adi (driver)\nLokasi: Gandaria Prima' },
+
+  // Selasa, 7 April 2026
+  { date:'2026-04-07', title:'Meeting VO – Eka Hospital MT. Haryono', time:'09.00', note:'Meeting pembahasan VO project Eka Hospital MT. Haryono.\nPeserta: Pak Atma, Ibu Krisna, Pak Reinhard, Ibu Ayu, Pak Wira\nLokasi: Showroom & Zoom (hybrid)\n[Reschedule – menunggu hasil Berita Acara Pak Ato]', linkType:'zoom' },
+  { date:'2026-04-07', title:'Meeting Project Dewa Padel', time:'09.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Yusuf, Pak Syamsu, Pak Aro, Ibu Yuli, Ibu Yaya, Ibu Grace, Ibu Faura, Pak Sadi, Pak Ade Sofa\nLokasi: Showroom' },
+  { date:'2026-04-07', title:'Check On Site – Ibu Wani (Alam Sutera)', time:'10.00', note:'Peserta: Ibu Aya, Ibu Yaya, Ibu Nadhira, Pak Adi\nLokasi: Alam Sutera' },
+  { date:'2026-04-07', title:'Meeting Dewa Padel + Owner', time:'10.00', note:'Peserta: Pak Reinhard, Pak Syamsu, Pak Aro, Ibu Yuli, Ibu Yaya, Ibu Faura, Ibu Grace, dan Team Owner (Pak Ameng, MK, JKS, all vendor)\nLokasi: Dewa Padel' },
+  { date:'2026-04-07', title:'Meeting & Approval Material – Wesling Kedoya', time:'12.00', note:'Peserta: Pak Wira dan Ibu Nabila\nLokasi: Apartment Wesling Kedoya' },
+  { date:'2026-04-07', title:'Visit On Site – Project Bapak Aryo', time:'13.00', note:'(Jam 11.30 berangkat dari showroom)\nPeserta: Pak Wira dan Ibu Nabila' },
+  { date:'2026-04-07', title:'Visit Site – Ibu Reni (Perumahan Illago)', time:'14.00', note:'Peserta: Ibu Yuli dan Pak Ajat\nLokasi: Perumahan Illago' },
+
+  // Rabu, 8 April 2026
+  { date:'2026-04-08', title:'Product Knowledge – Vendor Curtain', time:'09.30', note:'Peserta: Pak Wira, Ibu Nabila, dan designer yang available\nLokasi: Showroom' },
+  { date:'2026-04-08', title:'Pengiriman Dokumen Invoice – Carstensz', time:'10.00', note:'Peserta: Ibu Yuli dan Pak Adi\nLokasi: Carstensz' },
+  { date:'2026-04-08', title:'Meeting Project Bapak Aryo', time:'13.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Ayu, Ibu Siva, Pak Wira, Ibu Nabila\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-04-08', title:'Meeting Marketing – Holding', time:'14.00', note:'Meeting marketing dengan tim Holding.\nPeserta: Pak Atma, Ibu Krisna, Ibu Lita dan Team Holding\nLokasi: Showroom' },
+
+  // Kamis, 9 April 2026
+  { date:'2026-04-09', title:'Visit Site Pabrik – Project Orado', time:'09.00', note:'Peserta: Ibu Yuli, Ibu Nabila\nLokasi: Pabrik' },
+  { date:'2026-04-09', title:'Meeting Presentasi Gambar – Padington', time:'10.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Fitri, Ibu Aya, Ibu Faura, Ibu Theresia\nLokasi: Showroom' },
+  { date:'2026-04-09', title:'Meeting Event Lomba Loista – Tim Pradita', time:'10.45', note:'Meeting dengan team Pradita (Pak Boyke) untuk event Lomba Loista.\nPeserta: Pak Atma, Ibu Krisna, Ibu Lita dan team Pradita\nLokasi: Showroom' },
+  { date:'2026-04-09', title:'Sosialisasi Standar Design – Divisi Design', time:'13.00', note:'Peserta: All Designer\nLokasi: Showroom' },
+  { date:'2026-04-09', title:'Meeting Project Eka Hospital MT. Haryono', time:'14.00', note:'(Jam 13.15 berangkat dari showroom)\nPeserta: Pak Wira, Pak Reinhard, Ibu Ayu\nLokasi: GOP BSD' },
+
+  // Jumat, 10 April 2026
+  { date:'2026-04-10', title:'Meeting Website Loista', time:'11.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Dede, Pak Chandra\nLokasi: Showroom\n[Cancel]' },
+  { date:'2026-04-10', title:'Visit Site Pabrik – Dewa Padel', time:'13.00', note:'Peserta: Ibu Grace, Ibu Yaya, Pak Adi\nLokasi: Pabrik' },
+  { date:'2026-04-10', title:'Check On Site – IPEKA IICS', time:'15.00', note:'(Jam 13.15 berangkat dari showroom)\nPeserta: Ibu Siva, Ibu Theresia, Ibu Yaya, Pak Wira\nLokasi: IPEKA IICS' },
+  { date:'2026-04-10', title:'Meeting MY JHL – Tim Holding', time:'15.00', note:'Peserta: Ibu Yuli dan Ibu Lita\nLokasi: BAIC Tower' },
+
+  // Senin, 13 April 2026
+  { date:'2026-04-13', title:'Kick Off Meeting – Project Ibu Eudocia', time:'09.30', note:'Peserta: Pak Atma, Ibu Krisna, Pak Reinhard, Pak Bagus, Ibu Ayu, Ibu Theresia, Ibu Yelva, Pak Wira, Pak Yusuf, Ibu Ike, Ibu Olive, Pak Adi, Pak Suranto, Pak Ramdani\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-04-13', title:'Meeting Project Resto Ibu Sheren', time:'13.00', note:'Peserta: Pak Atma, Bu Krisna, Pak Reinhard, Pak Bagus, Bu Ayu/Ainun, Bu Siva, Ibu Theresia, Ibu Grace, Pak Wira\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+  { date:'2026-04-13', title:'Visit On Site – Rumah Ibu Kristine (Padington)', time:'15.00', note:'Peserta: Pak Atma, Ibu Aya, Ibu Faura, Ibu Fitria, Pak Erwin\nLokasi: Rumah Ibu Kristine Padington' },
+
+  // Selasa, 14 April 2026
+  { date:'2026-04-14', title:'Visit On Site – IPEKA Meruya', time:'10.00', note:'(Jam 09.00 berangkat dari showroom)\nPeserta: Pak Atma, Ibu Krisna, Pak Wira, Ibu Theresia, Ibu Siva, Ibu Yaya, Pak Ajat, Pak Agus, Pak Erwin\nLokasi: IPEKA Meruya' },
+  { date:'2026-04-14', title:'Meeting Persyaratan Export (SVLK) – Tim Jenggala', time:'13.30 – 15.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Yusuf, Pak Dede, Pak Reinhard, Ibu Ike, Pak Mulyono, Pak Ramdani, Pak Mulyadi, Pak Adi, Ibu Ayu\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Rabu, 15 April 2026
+  { date:'2026-04-15', title:'Meeting Pak Ajat – IPEKA Meruya', time:'09.00', note:'Peserta: Pak Atma, Ibu Krisna, Pak Ajat, Pak Wira (tentatif), Ibu Siva, Ibu Theresia, Ibu Yaya, Ibu Yelva\nLokasi: Showroom' },
+  { date:'2026-04-15', title:'Visit On Site – Project Bapak Aryo', time:'11.00', note:'(Jam 10.00 berangkat dari showroom)\nPeserta: Pak Wira, Ibu Nabila, Pak Adi' },
+  { date:'2026-04-15', title:'Meeting AR – Sales', time:'11.00', note:'Meeting AR until sales.\nPeserta: Ibu Krisna, Ibu Yuli, Ibu Aya\nLokasi: Showroom' },
+  { date:'2026-04-15', title:'Visit Site Pabrik – Dewa Padel', time:'tentatif', note:'Peserta: Ibu Theresia, Ibu Grace, Tim Pabrik dan Tim Pak Tori Cirebon\nLokasi: Pabrik' },
+  { date:'2026-04-15', title:'Meeting Vendor Ducting – IPEKA IICS Meruya', time:'15.00 (tentatif)', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Siva, Ibu Theresia, Ibu Yaya, Pak Bagus dan Tim Vendor\nLokasi: Showroom' },
+  { date:'2026-04-15', title:'Meeting Project Ibu Christine', time:'tentatif', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Aya, Ibu Theresia, Ibu Faura, Ibu Fitria\nLokasi: Showroom' },
+
+  // Kamis, 16 April 2026
+  { date:'2026-04-16', title:'Meeting Sales Marketing – Holding JHL', time:'10.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Lita dan Tim Holding JHL\nLokasi: Showroom' },
+  { date:'2026-04-16', title:'Meeting Vendor Printing', time:'11.30', note:'Peserta: Pak Atma, Ibu Krisna dan Tim Vendor Printing\nLokasi: Showroom' },
+  { date:'2026-04-16', title:'Meeting Pembahasan Design – Ibu Wani', time:'13.00', note:'Peserta: Pak Atma, Ibu Krisna, Ibu Theresia, Ibu Rara, Ibu Yelva, Ibu Aya, Ibu Yaya\nLokasi: Showroom' },
+  { date:'2026-04-16', title:'Visit On Site – IPEKA Sunter', time:'13.45', note:'(Berangkat dari showroom)\nPeserta: Pak Reinhard, Ibu Yuli, Ibu Yelva, Ibu Faura, Pak Adi\nLokasi: IPEKA Sunter' },
+  { date:'2026-04-16', title:'Meeting Marketing – Tim Holding', time:'15.00 – 17.30', note:'Peserta: Ibu Lita dan Ibu Aya\nLokasi: BAIC Tower Lt. 15' },
+
+  // Jumat, 17 April 2026
+  { date:'2026-04-17', title:'Visit On Site – IPEKA Sunter', time:'09.30', note:'(Berangkat dari showroom)\nPeserta: Pak Reinhard, Ibu Yuli, Ibu Theresia, Ibu Yelva, Ibu Faura, Pak Adi\nLokasi: IPEKA Sunter' },
+  { date:'2026-04-17', title:'Meeting QMS – Identifikasi Pengendalian Risiko & Peluang', time:'13.30 – 15.00', note:'Peserta: Seluruh Anggota Grup / Tim QMS Internal PT Loista\nLokasi: Showroom & Zoom (hybrid)', linkType:'zoom' },
+
+  // Senin, 20 April 2026
+  { date:'2026-04-20', title:'Pengiriman Dokumen – IPEKA IICS', time:'08.30', note:'Peserta: Pak Adi\nLokasi: IPEKA Daan Mogot' },
+  { date:'2026-04-20', title:'Meeting VO – S8 Lantai 22', time:'10.00', note:'Meeting pembahasan VO project S8 lantai 22.\nPeserta: Pak Reinhard, Pak Syamsu, Ibu Ayu, Ibu Theresia, Ibu Grace, Pak Wira\nLokasi: Kantor MK Cluster Faraday' },
+  { date:'2026-04-20', title:'Meeting Presentasi & Approval – Ibu Christine', time:'10.30', note:'Peserta: Ibu Aya, Ibu Fitri, Ibu Faura, Pak Adi dan Tim Ibu Christine\nLokasi: PHG' },
+  { date:'2026-04-20', title:'Meeting Tim IOH – Rejuve Lantai 8&9', time:'13.30 – 14.30', note:'Meeting bersama Tim IOH terkait project Rejuve lantai 8&9.\nPeserta: Pak Atma, Ibu Krisna, Pak Reinhard, Ibu Ayu, Ibu Theresia, Pak Wira\nLokasi: Showroom & Zoom (hybrid) – link dari Tim IOH\n[Cancel]', linkType:'zoom' },
+
+  // Selasa, 21 April 2026
+  { date:'2026-04-21', title:'Meeting Final Account – Eka Hospital Depok', time:'09.00', note:'(Jam 08.20 berangkat dari showroom)\nPeserta: Pak Atma (tentatif), Ibu Krisna, Ibu Ayu, Pak Wira\nLokasi: GOP BSD' },
+
+  // Kamis, 23 April 2026
+  { date:'2026-04-23', title:'Meeting Negosiasi – Eka Hospital BSD', time:'08.30', note:'(Jam 07.50 berangkat dari showroom)\nPeserta: Pak Atma, Ibu Krisna, Ibu Ayu, Ibu Ainun, Ibu Theresia, Pak Wira\nLokasi: GOP BSD' },
+
+  // Selasa, 28 April 2026
+  { date:'2026-04-28', title:'Internal Audit SOP – Masing-masing Department', time:'14.00', note:'Peserta: Pak Ramdani, Pak Wira, Team QMS Pabrik' },
+];
+
+// Populate initial data
+initialData.forEach(ev => {
+  if (!events[ev.date]) events[ev.date] = [];
+  events[ev.date].push({
+    id: genId(),
+    title: ev.title,
+    time: ev.time || '',
+    note: ev.note || '',
+    linkType: ev.linkType || '',
+    link: ev.link || ''
+  });
+});
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+function handleAuthBtn() {
+  if (isAuthenticated) {
+    isAuthenticated = false;
+    updateAuthUI();
+  } else {
+    document.getElementById('pwOverlay').classList.add('active');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').textContent = '';
+    document.getElementById('pwInput').classList.remove('error');
+    setTimeout(() => document.getElementById('pwInput').focus(), 100);
+  }
+}
+
+function closePwModal() {
+  document.getElementById('pwOverlay').classList.remove('active');
+}
+
+function submitPassword() {
+  const val = document.getElementById('pwInput').value;
+  if (val === ADMIN_PASSWORD) {
+    isAuthenticated = true;
+    closePwModal();
+    updateAuthUI();
+    // Re-render detail if open
+    if (activeDate) {
+      const key = dateKey(activeDate.year, activeDate.month, activeDate.day);
+      renderDetailBody(key);
+    }
+  } else {
+    document.getElementById('pwInput').classList.add('error');
+    document.getElementById('pwError').textContent = 'Password salah. Coba lagi.';
+    document.getElementById('pwInput').select();
+  }
+}
+
+function updateAuthUI() {
+  const btn = document.getElementById('authBtn');
+  const label = document.getElementById('authBtnLabel');
+  if (isAuthenticated) {
+    btn.classList.add('logged-in');
+    btn.innerHTML = '🔓 <span>Keluar Admin</span>';
+  } else {
+    btn.classList.remove('logged-in');
+    btn.innerHTML = '🔒 <span>Admin</span>';
+  }
+  renderCalendar();
+}
+
+// ─── RENDER CALENDAR ─────────────────────────────────────────────────────────
+function renderCalendar() {
+  document.getElementById('monthTitle').textContent = `${MONTHS_ID[currentMonth]} ${currentYear}`;
+  const grid = document.getElementById('daysGrid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+  // Empty cells before
+  for (let i = 0; i < firstDay; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'day-cell empty';
+    grid.appendChild(cell);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = dateKey(currentYear, currentMonth, d);
+    const cell = document.createElement('div');
+    const dow = new Date(currentYear, currentMonth, d).getDay();
+    const isToday = today.getFullYear() === currentYear && today.getMonth() === currentMonth && today.getDate() === d;
+    const isHoliday = !!HOLIDAYS[key];
+    const isWeekend = dow === 0 || dow === 6;
+
+    let cls = 'day-cell';
+    if (isToday) cls += ' today';
+    if (isHoliday) cls += ' holiday';
+    else if (isWeekend) cls += ' weekend';
+    cell.className = cls;
+
+    // Day number
+    const numEl = document.createElement('div');
+    numEl.className = 'day-num';
+    numEl.textContent = d;
+    cell.appendChild(numEl);
+
+    // Holiday label
+    if (isHoliday) {
+      const hl = document.createElement('div');
+      hl.className = 'holiday-label';
+      hl.textContent = HOLIDAYS[key];
+      cell.appendChild(hl);
+    }
+
+    // Events
+    const evList = events[key] || [];
+    const maxShow = 2;
+    evList.slice(0, maxShow).forEach(ev => {
+      const chip = document.createElement('div');
+      chip.className = 'event-chip';
+      if (ev.linkType === 'zoom') chip.classList.add('has-zoom');
+      if (ev.linkType === 'gmeet') chip.classList.add('has-gmeet');
+      chip.textContent = ev.title;
+      chip.onclick = (e) => { e.stopPropagation(); openDetail(currentYear, currentMonth, d); };
+      cell.appendChild(chip);
+    });
+    if (evList.length > maxShow) {
+      const more = document.createElement('div');
+      more.className = 'event-more';
+      more.textContent = `+${evList.length - maxShow} lainnya`;
+      more.onclick = (e) => { e.stopPropagation(); openDetail(currentYear, currentMonth, d); };
+      cell.appendChild(more);
+    }
+
+    // Add hint (only for admin)
+    if (isAuthenticated) {
+      const hint = document.createElement('span');
+      hint.className = 'add-hint';
+      hint.textContent = '+';
+      cell.appendChild(hint);
+    }
+
+    cell.addEventListener('click', () => openDetail(currentYear, currentMonth, d));
+    grid.appendChild(cell);
+  }
+}
+
+// ─── DETAIL MODAL ────────────────────────────────────────────────────────────
+function openDetail(y, m, d) {
+  activeDate = {year: y, month: m, day: d};
+  const key = dateKey(y, m, d);
+  const dow = new Date(y, m, d).getDay();
+  document.getElementById('detailDate').textContent = `${DAYS_ID[dow]}, ${d} ${MONTHS_ID[m]} ${y}`;
+  renderDetailBody(key);
+  document.getElementById('detailOverlay').classList.add('active');
+}
+
+function renderDetailBody(key) {
+  const body = document.getElementById('detailBody');
+  body.innerHTML = '';
+
+  if (HOLIDAYS[key]) {
+    body.innerHTML += `<div class="holiday-banner">🗓️ ${HOLIDAYS[key]}</div>`;
+  }
+
+  const evList = events[key] || [];
+  if (evList.length > 0) {
+    const list = document.createElement('div');
+    list.className = 'events-list';
+    evList.forEach(ev => {
+      const item = document.createElement('div');
+      item.className = 'event-item';
+      let linkHtml = '';
+      if (ev.link && ev.linkType) {
+        linkHtml = `<a href="${ev.link}" target="_blank" class="event-item-link ${ev.linkType}">
+          ${ev.linkType === 'zoom' ? '📹 Buka Zoom' : '📺 Buka Google Meet'}
+        </a>`;
+      }
+      item.innerHTML = `
+        <div class="event-item-title">${ev.title}</div>
+        ${ev.time ? `<div class="event-item-time">⏰ ${ev.time}</div>` : ''}
+        ${ev.note ? `<div style="font-size:12px;color:#6e6e6e;margin-top:4px;">${ev.note.replace(/\n/g,'<br>')}</div>` : ''}
+        ${linkHtml}
+        ${isAuthenticated ? `<div class="event-actions">
+          <button class="event-action-btn" onclick="editEvent('${key}','${ev.id}')" title="Edit">✏️</button>
+          <button class="event-action-btn delete" onclick="deleteEvent('${key}','${ev.id}')" title="Hapus">🗑️</button>
+        </div>` : ''}
+      `;
+      list.appendChild(item);
+    });
+    body.appendChild(list);
+  } else {
+    body.innerHTML += `<p style="color:#a8a8a8;font-size:13px;text-align:center;padding:10px 0 16px;">Belum ada meeting di tanggal ini.</p>`;
+  }
+
+  if (isAuthenticated) {
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-event-btn';
+    addBtn.innerHTML = '＋ &nbsp; Tambah Meeting';
+    addBtn.onclick = () => openForm(key, null);
+    body.appendChild(addBtn);
+  } else if (evList.length === 0) {
+    body.innerHTML += `<p style="color:#a8a8a8;font-size:12px;text-align:center;padding:6px 0 8px;">Login sebagai admin untuk menambahkan meeting.</p>`;
+  }
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('active');
+  activeDate = null;
+}
+
+// ─── FORM MODAL ───────────────────────────────────────────────────────────────
+function openForm(key, evId) {
+  editingId = evId;
+  document.getElementById('formTitle').textContent = evId ? 'Edit Meeting' : 'Tambah Meeting';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fTime').value = '';
+  document.getElementById('fNote').value = '';
+  document.getElementById('fLinkType').value = '';
+  document.getElementById('fLink').value = '';
+  document.getElementById('editEventId').value = evId || '';
+
+  if (evId && events[key]) {
+    const ev = events[key].find(e => e.id === evId);
+    if (ev) {
+      document.getElementById('fTitle').value = ev.title;
+      document.getElementById('fTime').value = ev.time;
+      document.getElementById('fNote').value = ev.note;
+      document.getElementById('fLinkType').value = ev.linkType || '';
+      document.getElementById('fLink').value = ev.link || '';
+    }
+  }
+  document.getElementById('formOverlay').classList.add('active');
+  // store key for saving
+  document.getElementById('formOverlay').dataset.key = key;
+}
+
+function closeForm() {
+  document.getElementById('formOverlay').classList.remove('active');
+  editingId = null;
+}
+
+function saveEvent() {
+  const key = document.getElementById('formOverlay').dataset.key;
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) { alert('Judul meeting tidak boleh kosong!'); return; }
+
+  const evId = document.getElementById('editEventId').value;
+  const data = {
+    id: evId || genId(),
+    title,
+    time: document.getElementById('fTime').value.trim(),
+    note: document.getElementById('fNote').value.trim(),
+    linkType: document.getElementById('fLinkType').value,
+    link: document.getElementById('fLink').value.trim()
+  };
+
+  if (!events[key]) events[key] = [];
+  if (evId) {
+    const idx = events[key].findIndex(e => e.id === evId);
+    if (idx !== -1) events[key][idx] = data;
+  } else {
+    events[key].push(data);
+  }
+
+  closeForm();
+  renderDetailBody(key);
+  renderCalendar();
+}
+
+function deleteEvent(key, evId) {
+  if (!confirm('Hapus meeting ini?')) return;
+  events[key] = (events[key] || []).filter(e => e.id !== evId);
+  renderDetailBody(key);
+  renderCalendar();
+}
+
+function editEvent(key, evId) {
+  openForm(key, evId);
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+document.getElementById('prevBtn').onclick = () => {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+};
+document.getElementById('nextBtn').onclick = () => {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar();
+};
+document.getElementById('todayBtn').onclick = () => {
+  currentYear = today.getFullYear();
+  currentMonth = today.getMonth();
+  renderCalendar();
+};
+
+// Close modals on overlay click
+document.getElementById('detailOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+document.getElementById('formOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeForm();
+});
+
+document.getElementById('pwOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePwModal();
+});
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeForm(); closeDetail(); closePwModal(); }
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderCalendar();
+</script>
+</body>
+</html>
